@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiederholung: Schneller werden - langsamer werden</title>
+<style>
+  :root{--blue:#1F5F8B;--bg:#f4f7f9;--card:#fff;--text:#1b2430;--muted:#6b7785;--green:#2e8b57;--red:#c0392b;--yellow:#fff3b0;--border:#d7e0e6;}
+  [data-theme="dark"]{--bg:#121a21;--card:#1b2630;--text:#e8eef2;--muted:#9fb0bc;--border:#2b3a46;--yellow:#5a4b12;}
+  *{box-sizing:border-box;}
+  body{font-family:Verdana,Geneva,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;transition:background .2s,color .2s;}
+  .wrap{max-width:680px;margin:0 auto;}
+  h1{font-size:1.25rem;color:var(--blue);margin-bottom:4px;}
+  .sub{color:var(--muted);font-size:.85rem;margin-bottom:16px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+  button{font-family:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 12px;font-size:.85rem;}
+  .progress-wrap{background:var(--border);border-radius:8px;height:10px;margin:12px 0 20px;overflow:hidden;}
+  .progress-bar{background:var(--blue);height:100%;width:0%;transition:width .3s;}
+  .score{font-weight:bold;color:var(--blue);}
+  .block-title{color:var(--blue);font-weight:bold;margin:22px 0 8px;font-size:1rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .qnum{color:var(--muted);font-size:.8rem;margin-bottom:4px;}
+  .qtext{font-size:1rem;margin-bottom:10px;font-weight:bold;line-height:1.5;}
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .options.row{flex-direction:row;flex-wrap:wrap;}
+  .opt-btn{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.95rem;}
+  .options.row .opt-btn{min-width:56px;text-align:center;font-weight:bold;}
+  .opt-btn.correct{background:#d4f4dd;border-color:var(--green);color:#1d5c37;}
+  .opt-btn.wrong{background:#fbdede;border-color:var(--red);color:#7a1f16;}
+  [data-theme="dark"] .opt-btn.correct{background:#204a30;color:#c9f2d6;}
+  [data-theme="dark"] .opt-btn.wrong{background:#552322;color:#f5c6c3;}
+  .opt-btn.reveal,.reveal{background:var(--yellow)!important;border-color:#d8b400!important;}
+  .legend{font-size:.85rem;background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:8px 10px;margin-bottom:10px;}
+  .fill-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  input[type=text],select{font-family:inherit;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);}
+  input[type=text]{flex:1;min-width:140px;}
+  select.ok{border-color:var(--green);background:#d4f4dd;color:#1d5c37;}
+  select.bad{border-color:var(--red);background:#fbdede;color:#7a1f16;}
+  .feedback{margin-top:8px;font-size:.9rem;font-weight:bold;min-height:1.2em;}
+  .feedback.ok{color:var(--green);} .feedback.bad{color:var(--red);}
+  details.cheat{margin:18px 0;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:10px 14px;}
+  details.cheat summary{cursor:pointer;font-weight:bold;color:var(--blue);}
+  details.cheat ul{margin:8px 0 0 18px;padding:0;font-size:.9rem;line-height:1.5;}
+  footer{text-align:center;color:var(--muted);font-size:.75rem;margin:24px 0 8px;}
+</style>
+</head>
+<body data-theme="light">
+<div class="wrap">
+  <div class="topbar">
+    <div><h1>Wiederholung: Schneller werden - langsamer werden</h1><div class="sub">Wiederholung der Stunde über beschleunigte und verzögerte Bewegungen und die Beschleunigung</div></div>
+    <button id="themeBtn" onclick="toggleTheme()">🌙 Dunkel</button>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="topbar" style="margin-bottom:10px;">
+    <div class="score">Punkte: <span id="scoreVal">0</span> / <span id="total"></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button onclick="reshuffle()">🔀 Neu mischen</button>
+      <button onclick="showAll()">👁 Alle Lösungen zeigen</button>
+    </div>
+  </div>
+  <details class="cheat"><summary>Spickzettel (Kurzübersicht)</summary><ul><li><b>Beschleunigt – verzögert:</b> Bei einer <b>beschleunigten Bewegung</b> nimmt die Geschwindigkeit <b>zu</b>, bei einer <b>verzögerten Bewegung</b> nimmt sie <b>ab</b>.</li><li><b>Beschleunigung berechnen:</b> <b>a = v : t</b> (Geschwindigkeit geteilt durch Zeit), Einheit <b>m/s²</b>. Mit dem <b>Steigungsdreieck</b>: <b>a = Δv : Δt</b>.</li><li><b>v-t-Diagramm:</b> Je <b>steiler</b> die Gerade, desto <b>größer</b> die Beschleunigung. Eine <b>waagrechte Linie</b> bedeutet: <b>keine Beschleunigung</b>.</li><li><b>Weg:</b> Im s-t-Diagramm ergibt sich eine <b>Kurve</b>: s = ½ · a · t². Doppelte Zeit → <b>vierfacher</b> Weg, dreifache Zeit → <b>neunfacher</b> Weg.</li></ul></details>
+  <div id="quiz"></div>
+  <footer>NT10 &middot; Wiederholung &middot; 20 Aufgaben</footer>
+</div>
+<script>
+const QUESTIONS = [{"type": "mc", "q": "Ein Radfahrer tritt kräftig in die Pedale und wird immer schneller. Was für eine Bewegung ist das?", "options": ["beschleunigte Bewegung", "verzögerte Bewegung", "gleichförmige Bewegung", "Stillstand"], "correct": 0}, {"type": "mc", "q": "Was passiert bei einer verzögerten Bewegung mit der Geschwindigkeit?", "options": ["Sie nimmt ab.", "Sie nimmt zu.", "Sie bleibt immer gleich.", "Sie wird negativ."], "correct": 0}, {"type": "mc", "q": "In welcher Einheit wird die Beschleunigung angegeben?", "options": ["m/s²", "m/s", "km", "s²/m"], "correct": 0}, {"type": "mc", "q": "Wie berechnet man die Beschleunigung aus einem Stand heraus?", "options": ["a = v : t", "a = v · t", "a = s : v", "a = t : v"], "correct": 0}, {"type": "mc", "q": "Wie sieht das s-t-Diagramm einer gleichmäßig beschleunigten Bewegung aus?", "options": ["gebogene Linie (Kurve)", "waagrechte Gerade", "steigende Gerade", "senkrechte Linie"], "correct": 0}, {"type": "tf", "q": "Je steiler die Gerade im v-t-Diagramm ansteigt, desto größer ist die Beschleunigung.", "correct": 0}, {"type": "tf", "q": "Eine waagrechte Linie im v-t-Diagramm bedeutet: Es gibt keine Beschleunigung.", "correct": 0}, {"type": "tf", "q": "Mit der Gleichung a = v : t lässt sich direkt die zurückgelegte Strecke berechnen.", "correct": 1}, {"type": "tf", "q": "Bei doppelter Zeit legt ein gleichmäßig beschleunigtes Fahrzeug das Vierfache des Weges zurück.", "correct": 0}, {"type": "fill", "q": "Wie heißt die Bewegung, bei der die Geschwindigkeit abnimmt (ein Wort)?", "answers": ["verzögert", "verzögerte", "verzögerte bewegung"]}, {"type": "fill", "q": "Ein Fahrzeug beschleunigt aus dem Stand mit 3 m/s². Wie viele m/s schnell ist es nach 10 s (nur die Zahl)?", "answers": ["30"]}, {"type": "fill", "q": "Bei dreifacher Zeit legt ein beschleunigtes Fahrzeug das Wievielfache des Weges zurück (Zahl oder Wort)?", "answers": ["9", "neunfache", "das neunfache", "neun"]}, {"type": "fill", "q": "Ein Radfahrer erreicht aus dem Stand in 5 s eine Geschwindigkeit von 10 m/s. Wie groß ist a in m/s² (nur die Zahl)?", "answers": ["2"]}, {"type": "letters", "legend": ["Beschleunigung a", "Geschwindigkeit v", "verzögerte Bewegung", "Steigung im v-t-Diagramm"], "q": "Welche physikalische Größe gibt an, wie sich die Geschwindigkeit in einer bestimmten Zeit ändert?", "correct": 0}, {"type": "letters", "legend": ["Beschleunigung a", "Geschwindigkeit v", "verzögerte Bewegung", "Steigung im v-t-Diagramm"], "q": "Woran erkennt man im v-t-Diagramm die Beschleunigung?", "correct": 3}, {"type": "letters", "legend": ["Beschleunigung a", "Geschwindigkeit v", "verzögerte Bewegung", "Steigung im v-t-Diagramm"], "q": "Welche Bewegung liegt vor, wenn die Linie im v-t-Diagramm nach rechts abfällt?", "correct": 2}, {"type": "letters", "legend": ["Beschleunigung a", "Geschwindigkeit v", "verzögerte Bewegung", "Steigung im v-t-Diagramm"], "q": "Welche Größe liest man auf der Hochwertachse des v-t-Diagramms ab?", "correct": 1}, {"type": "select", "before": "Bei einer beschleunigten Bewegung", "after": "die Geschwindigkeit.", "options": ["nimmt zu", "nimmt ab", "bleibt gleich", "springt hin und her"], "correct": 0}, {"type": "select", "before": "Mit einem", "after": "berechnet man die Beschleunigung aus dem v-t-Diagramm: a = Δv : Δt.", "options": ["Steigungsdreieck", "Geodreieck", "Zirkel", "Messbecher"], "correct": 0}, {"type": "select", "before": "Für den Weg bei gleichmäßiger Beschleunigung gilt s = ½ · a ·", "after": ".", "options": ["t²", "t", "v", "a²"], "correct": 0}];
+const LABEL = {"mc": "Multiple Choice", "tf": "Richtig oder falsch?", "fill": "Eintippen", "letters": "Buchstaben zuordnen", "select": "Auswahl-Lücke"};
+let score=0, answered=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function norm(s){return s.toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!]$/,'');}
+function toggleTheme(){const b=document.body;const n=b.getAttribute('data-theme')==='dark'?'light':'dark';b.setAttribute('data-theme',n);document.getElementById('themeBtn').textContent=n==='dark'?'☀️ Hell':'🌙 Dunkel';try{localStorage.setItem('nt10_theme',n);}catch(e){}}
+(function(){try{if(localStorage.getItem('nt10_theme')==='dark')toggleTheme();}catch(e){}})();
+function update(){document.getElementById('scoreVal').textContent=score;const d=answered.filter(Boolean).length;document.getElementById('progressBar').style.width=(100*d/QUESTIONS.length)+'%';}
+function mark(qi,ok,fb){if(answered[qi])return false;answered[qi]=true;if(ok)score++;fb.textContent=ok?'✔ Richtig!':'✘ Leider falsch – die richtige Lösung ist gelb markiert.';fb.className='feedback '+(ok?'ok':'bad');update();return true;}
+function buildButtons(card,q,qi,labels,row){
+  const opts=document.createElement('div');opts.className='options'+(row?' row':'');
+  let order=labels.map((_,i)=>i); if(!row) order=shuffle(order);
+  order.forEach(oi=>{const b=document.createElement('button');b.className='opt-btn';b.textContent=labels[oi];b.dataset.oi=oi;
+    b.onclick=()=>{if(answered[qi])return;const ok=oi===q.correct;b.classList.add(ok?'correct':'wrong');
+      if(!ok)opts.querySelector('[data-oi="'+q.correct+'"]').classList.add('reveal');mark(qi,ok,card.querySelector('.feedback'));};
+    opts.appendChild(b);});
+  card.appendChild(opts);}
+function render(){
+  score=0;answered=new Array(QUESTIONS.length).fill(false);
+  const root=document.getElementById('quiz');root.innerHTML='';
+  const types=shuffle([...new Set(QUESTIONS.map(q=>q.type))]);
+  let n=0;
+  types.forEach(t=>{
+    const h=document.createElement('div');h.className='block-title';h.textContent=LABEL[t];root.appendChild(h);
+    shuffle(QUESTIONS.map((q,i)=>i).filter(i=>QUESTIONS[i].type===t)).forEach(qi=>{
+      const q=QUESTIONS[qi];n++;
+      const card=document.createElement('div');card.className='card';card.id='card-'+qi;
+      card.innerHTML='<div class="qnum">Aufgabe '+n+' · '+LABEL[t]+'</div>';
+      const qt=document.createElement('div');qt.className='qtext';card.appendChild(qt);
+      if(t==='mc'){qt.textContent=q.q;buildButtons(card,q,qi,q.options,false);}
+      else if(t==='tf'){qt.textContent=q.q;buildButtons(card,q,qi,['Richtig','Falsch'],true);}
+      else if(t==='letters'){qt.textContent=q.q;const lg=document.createElement('div');lg.className='legend';
+        lg.innerHTML=q.legend.map((x,i)=>'<b>'+'ABCD'[i]+'</b> = '+x).join(' &nbsp;·&nbsp; ');card.appendChild(lg);
+        buildButtons(card,q,qi,q.legend.map((_,i)=>'ABCD'[i]),true);}
+      else if(t==='fill'){qt.textContent=q.q;const r=document.createElement('div');r.className='fill-row';
+        const inp=document.createElement('input');inp.type='text';inp.placeholder='Antwort eintippen …';
+        const btn=document.createElement('button');btn.textContent='Prüfen';
+        const go=()=>{if(answered[qi]||!inp.value.trim())return;const ok=q.answers.map(norm).includes(norm(inp.value));
+          inp.style.borderColor=ok?'var(--green)':'var(--red)';if(!ok){const s=document.createElement('div');s.className='reveal';s.style.cssText='padding:6px 10px;border-radius:8px;margin-top:6px;border:1px solid';s.textContent='Lösung: '+q.answers[0].replace(/^./,c=>c.toUpperCase());card.insertBefore(s,card.querySelector('.feedback'));}
+          mark(qi,ok,card.querySelector('.feedback'));};
+        btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};r.append(inp,btn);card.appendChild(r);}
+      else if(t==='select'){const sel=document.createElement('select');sel.innerHTML='<option value="">– wählen –</option>'+shuffle(q.options.map((o,i)=>i)).map(i=>'<option value="'+i+'">'+q.options[i]+'</option>').join('');
+        qt.append(q.before+' ',sel,' '+q.after);
+        sel.onchange=()=>{if(answered[qi]||sel.value==='')return;const ok=+sel.value===q.correct;sel.className=ok?'ok':'bad';
+          if(!ok){const s=document.createElement('div');s.className='reveal';s.style.cssText='padding:6px 10px;border-radius:8px;border:1px solid';s.textContent='Lösung: '+q.options[q.correct];card.insertBefore(s,card.querySelector('.feedback'));}
+          sel.disabled=true;mark(qi,ok,card.querySelector('.feedback'));};}
+      const fb=document.createElement('div');fb.className='feedback';card.appendChild(fb);
+      root.appendChild(card);});
+  });
+  document.getElementById('total').textContent=QUESTIONS.length;update();}
+function reshuffle(){render();window.scrollTo(0,0);}
+function showAll(){QUESTIONS.forEach((q,qi)=>{const card=document.getElementById('card-'+qi);if(!card)return;
+  if(q.type==='fill'){if(!card.querySelector('.reveal')){const s=document.createElement('div');s.className='reveal';s.style.cssText='padding:6px 10px;border-radius:8px;margin-top:6px;border:1px solid';s.textContent='Lösung: '+q.answers[0].replace(/^./,c=>c.toUpperCase());card.insertBefore(s,card.querySelector('.feedback'));}}
+  else if(q.type==='select'){const sel=card.querySelector('select');sel.value=q.correct;sel.classList.add('reveal');}
+  else{const b=card.querySelector('[data-oi="'+q.correct+'"]');if(b)b.classList.add('reveal');}
+  answered[qi]=true;});update();}
+render();
+</script>
+</body>
+</html>
