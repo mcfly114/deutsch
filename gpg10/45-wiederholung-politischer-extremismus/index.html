@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiederholung: Politischer Extremismus</title>
+<style>
+  :root{
+    --blue:#1F5F8B;
+    --blue-dark:#164a6e;
+    --bg-light:#f4f7fa;
+    --card-light:#ffffff;
+    --text-light:#1b2733;
+    --bg-dark:#121a22;
+    --card-dark:#1c2731;
+    --text-dark:#e7eef5;
+    --green:#2e7d32;
+    --green-bg:#e6f4ea;
+    --red:#c62828;
+    --red-bg:#fdecea;
+    --yellow:#ffe066;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:Verdana, Geneva, sans-serif;
+    margin:0; padding:0;
+    background:var(--bg-light);
+    color:var(--text-light);
+    transition:background .3s,color .3s;
+  }
+  body.dark{ background:var(--bg-dark); color:var(--text-dark); }
+  header{
+    background:var(--blue);
+    color:#fff;
+    padding:18px 16px;
+    text-align:center;
+    position:relative;
+  }
+  header h1{ margin:0; font-size:1.3em; }
+  header p{ margin:6px 0 0; font-size:0.85em; opacity:.9; }
+  .top-controls{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+    padding:12px; max-width:700px; margin:0 auto;
+  }
+  button{
+    font-family:inherit; font-size:0.85em; cursor:pointer;
+    border:none; border-radius:8px; padding:8px 14px;
+    background:var(--blue); color:#fff;
+  }
+  button:hover{ background:var(--blue-dark); }
+  .container{ max-width:700px; margin:0 auto; padding:10px 14px 60px; }
+  .progress-wrap{
+    background:#dbe4ea; border-radius:10px; height:14px; margin:10px 0 4px; overflow:hidden;
+  }
+  body.dark .progress-wrap{ background:#2a3744; }
+  .progress-bar{ height:100%; background:var(--green); width:0%; transition:width .4s; }
+  .score-line{ text-align:center; font-size:0.9em; margin-bottom:10px; }
+  .card{
+    background:var(--card-light); border-radius:12px; padding:16px 16px 14px;
+    margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  }
+  body.dark .card{ background:var(--card-dark); box-shadow:0 2px 6px rgba(0,0,0,0.3); }
+  .qnum{ font-size:0.75em; color:var(--blue); font-weight:bold; margin-bottom:4px;}
+  body.dark .qnum{ color:#7fb6dd; }
+  .qtext{ font-size:1em; margin-bottom:10px; line-height:1.4; }
+  .options{ display:flex; flex-direction:column; gap:8px; }
+  .opt-btn{
+    background:#eef3f7; color:var(--text-light); text-align:left;
+    border:2px solid transparent; border-radius:8px; padding:9px 12px; font-size:0.92em;
+  }
+  body.dark .opt-btn{ background:#263340; color:var(--text-dark); }
+  .opt-btn:hover{ border-color:var(--blue); }
+  .opt-btn.correct{ background:var(--green-bg); border-color:var(--green); color:#1b4620; }
+  .opt-btn.incorrect{ background:var(--red-bg); border-color:var(--red); color:#5c1a1a; }
+  .opt-btn.reveal{ background:var(--yellow); border-color:#c9a400; color:#3a2f00; }
+  .letters{ display:flex; gap:8px; flex-wrap:wrap; }
+  .letter-btn{
+    background:#eef3f7; color:var(--text-light); width:46px; height:46px; border-radius:50%;
+    font-weight:bold; font-size:1em; border:2px solid transparent;
+  }
+  body.dark .letter-btn{ background:#263340; color:var(--text-dark); }
+  .letter-btn.correct{ background:var(--green-bg); border-color:var(--green); color:#1b4620; }
+  .letter-btn.incorrect{ background:var(--red-bg); border-color:var(--red); color:#5c1a1a; }
+  .letter-btn.reveal{ background:var(--yellow); border-color:#c9a400; color:#3a2f00; }
+  .tf-row{ display:flex; gap:10px; }
+  .tf-row .opt-btn{ flex:1; text-align:center; }
+  input[type=text]{
+    font-family:inherit; font-size:0.95em; padding:8px 10px; border-radius:8px;
+    border:2px solid #c7d3dc; width:100%; max-width:260px;
+  }
+  body.dark input[type=text]{ background:#263340; color:var(--text-dark); border-color:#3a4a58; }
+  select{
+    font-family:inherit; font-size:0.95em; padding:6px 8px; border-radius:6px; border:2px solid #c7d3dc;
+  }
+  body.dark select{ background:#263340; color:var(--text-dark); border-color:#3a4a58; }
+  .check-btn{ margin-top:8px; }
+  .feedback{ margin-top:8px; font-size:0.9em; font-weight:bold; min-height:1.2em; }
+  .feedback.ok{ color:var(--green); }
+  .feedback.bad{ color:var(--red); }
+  details{
+    background:#eef3f7; border-radius:10px; padding:10px 14px; margin:16px 0;
+  }
+  body.dark details{ background:#263340; }
+  summary{ cursor:pointer; font-weight:bold; color:var(--blue); }
+  body.dark summary{ color:#7fb6dd; }
+  .cheat-item{ margin:8px 0; font-size:0.9em; }
+  .cheat-item b{ color:var(--blue); }
+  body.dark .cheat-item b{ color:#7fb6dd; }
+  footer{ text-align:center; font-size:0.75em; opacity:.6; padding:20px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wiederholung: Politischer Extremismus</h1>
+  <p>ca. 20 Aufgaben · sofortige Rückmeldung</p>
+</header>
+<div class="top-controls">
+  <button id="btnDark">🌙 / ☀️ Hell/Dunkel</button>
+  <button id="btnShuffle">🔀 Neu mischen</button>
+  <button id="btnReveal">💡 Alle Lösungen zeigen</button>
+</div>
+<div class="container">
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="score-line" id="scoreLine">0 von 0 Aufgaben richtig gelöst</div>
+  <div id="quizArea"></div>
+
+  <details>
+    <summary>Spickzettel: Politischer Extremismus</summary>
+    <div class="cheat-item"><b>Links und rechts:</b> Die Einteilung stammt aus der Sitzordnung der Nationalversammlung nach der Französischen Revolution 1789: links die „Bewegungsparteien“ (Wandel), rechts die „Ordnungsparteien“ (Verhältnisse bewahren).</div>
+    <div class="cheat-item"><b>Demokratische Mitte:</b> Der Großteil der Deutschen zählt politisch zur demokratischen Mitte. Ihre Ansichten sind gemäßigt.</div>
+    <div class="cheat-item"><b>Radikalismus:</b> Radikale lehnen die staatliche Ordnung nicht grundsätzlich ab und bewegen sich innerhalb der Gesetze. Radikale Parteien sind nicht verboten.</div>
+    <div class="cheat-item"><b>Extremismus:</b> Extremisten akzeptieren keine anderen Ansichten, lehnen die freiheitlich demokratische Grundordnung ab und sehen Straftaten als legitimes Mittel.</div>
+    <div class="cheat-item"><b>FDGO:</b> Menschenwürde, Volkssouveränität, Gewaltenteilung, Pluralität, Unabhängigkeit der Justiz und Rechtsstaatlichkeit – im Grundgesetz nicht veränderbar.</div>
+  </details>
+</div>
+<footer>GPG10 · Wiederholung zur Stunde „Politischer Extremismus“</footer>
+
+<script>
+const QUESTIONS = [
+{
+"type": "mc",
+"q": "Woher stammt die Einteilung in „links“ und „rechts“?",
+"options": [
+"Aus der Sitzordnung der Nationalversammlung nach 1789",
+"Aus der Farbe der Parteifahnen",
+"Aus dem Wahlrecht der Kaiserzeit",
+"Aus der Sitzordnung im Bundesrat"
+],
+"correct": 0
+},
+{
+"type": "tf",
+"q": "In der Nationalversammlung saßen links die „Bewegungsparteien“, die Wandel wollten.",
+"correct": true
+},
+{
+"type": "type",
+"q": "Wie hießen die Parteien rechts, die die Verhältnisse bewahren wollten? (ein Wort)",
+"answers": [
+"ordnungsparteien",
+"die ordnungsparteien"
+]
+},
+{
+"type": "letter",
+"q": "Wer sitzt im Bundestag vom Bundestagspräsidenten aus gesehen links?",
+"options": [
+"die Abgeordneten der Linken",
+"die Abgeordneten von CDU und CSU",
+"die Bundesregierung",
+"die Richter des Verfassungsgerichts"
+],
+"correct": 0
+},
+{
+"type": "select",
+"before": "Der Großteil der Deutschen zählt politisch zur demokratischen",
+"gap": [
+"Mitte",
+"Rechten",
+"Linken",
+"Spitze"
+],
+"correctGap": 0,
+"after": "."
+},
+{
+"type": "tf",
+"q": "Politisch Radikale lehnen die staatliche Ordnung grundsätzlich ab.",
+"correct": false
+},
+{
+"type": "mc",
+"q": "Was gilt für radikale Parteien in Deutschland?",
+"options": [
+"Sie sind nicht verboten",
+"Sie sind grundsätzlich verboten",
+"Sie dürfen nicht an Wahlen teilnehmen",
+"Sie müssen Gewalt anwenden"
+],
+"correct": 0
+},
+{
+"type": "type",
+"q": "Wie heißt die Abkürzung für die freiheitlich demokratische Grundordnung?",
+"answers": [
+"fdgo"
+]
+},
+{
+"type": "letter",
+"q": "Wie sehen Extremisten Straftaten?",
+"options": [
+"als legitimes Mittel zur Durchsetzung ihrer Ziele",
+"als verboten und falsch",
+"als Aufgabe der Polizei",
+"als unwichtig"
+],
+"correct": 0
+},
+{
+"type": "mc",
+"q": "Welcher Begriff gehört zur freiheitlich demokratischen Grundordnung?",
+"options": [
+"Gewaltenteilung",
+"Führerprinzip",
+"Einparteienherrschaft",
+"Zensur"
+],
+"correct": 0
+},
+{
+"type": "tf",
+"q": "Extremismus ist mit dem Grundgesetz vereinbar.",
+"correct": false
+},
+{
+"type": "select",
+"before": "Die Prinzipien der freiheitlich demokratischen Grundordnung können im Grundgesetz",
+"gap": [
+"nicht verändert",
+"jederzeit geändert",
+"per Volksentscheid abgeschafft",
+"vom Kanzler gestrichen"
+],
+"correctGap": 0,
+"after": "werden."
+},
+{
+"type": "letter",
+"q": "Was liegt im politischen Spektrum zwischen demokratischer Mitte und Rechtsextremismus?",
+"options": [
+"Rechtsradikalismus",
+"Linksradikalismus",
+"Linksextremismus",
+"Konservatismus"
+],
+"correct": 0
+},
+{
+"type": "mc",
+"q": "Wie nennen sich Politiker des rechten CDU-Flügels laut Text lieber?",
+"options": [
+"konservativ",
+"radikal",
+"links",
+"extrem"
+],
+"correct": 0
+},
+{
+"type": "type",
+"q": "Wie nennt man Menschen, die keine anderen politischen Ansichten als ihre eigenen akzeptieren?",
+"answers": [
+"extremisten",
+"extremist"
+]
+},
+{
+"type": "tf",
+"q": "Die Ansichten in der demokratischen Mitte sind gemäßigt und in weiten Teilen konform.",
+"correct": true
+},
+{
+"type": "letter",
+"q": "Welche Seite wollte 1789 einen politisch-gesellschaftlichen Wandel?",
+"options": [
+"die linke Seite",
+"die rechte Seite",
+"beide Seiten",
+"keine Seite"
+],
+"correct": 0
+},
+{
+"type": "mc",
+"q": "Wodurch unterscheiden sich Radikale von Extremisten?",
+"options": [
+"Radikale bewegen sich innerhalb der Gesetze",
+"Radikale setzen Gewalt als Mittel ein",
+"Radikale lehnen das Grundgesetz ab",
+"Es gibt keinen Unterschied"
+],
+"correct": 0
+},
+{
+"type": "tf",
+"q": "Regierungskoalitionen zwischen Parteien der politischen Mitte sind üblich.",
+"correct": true
+},
+{
+"type": "select",
+"before": "Politische Einstellungen außerhalb der politischen Mitte sind radikal oder",
+"gap": [
+"extremistisch",
+"gemäßigt",
+"konservativ",
+"liberal"
+],
+"correctGap": 0,
+"after": "."
+}
+];
+
+let order = QUESTIONS.map((_,i)=>i);
+let answered = {};
+
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function updateScore(){
+  const total = QUESTIONS.length;
+  const done = Object.keys(answered).length;
+  const correct = Object.values(answered).filter(v=>v===true).length;
+  document.getElementById('scoreLine').textContent = correct + ' von ' + done + ' beantworteten Aufgaben richtig (' + total + ' insgesamt)';
+  document.getElementById('progressBar').style.width = Math.round(done/total*100) + '%';
+}
+
+function markAnswered(idx, isCorrect){
+  answered[idx] = isCorrect;
+  updateScore();
+}
+
+function renderQuestion(idx, container){
+  const q = QUESTIONS[idx];
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.id = 'card-'+idx;
+  const num = document.createElement('div');
+  num.className = 'qnum';
+  num.textContent = 'Aufgabe ' + (container.children.length + 1);
+  card.appendChild(num);
+
+  if(q.type === 'select'){
+    const qt = document.createElement('div');
+    qt.className = 'qtext';
+    qt.textContent = q.before + ' ___ ' + q.after;
+    card.appendChild(qt);
+    const sel = document.createElement('select');
+    const optOrder = shuffleArray(q.gap.map((g,i)=>i));
+    const blank = document.createElement('option');
+    blank.textContent = '— wählen —'; blank.value = '';
+    sel.appendChild(blank);
+    optOrder.forEach(oi=>{
+      const o = document.createElement('option');
+      o.value = oi; o.textContent = q.gap[oi];
+      sel.appendChild(o);
+    });
+    card.appendChild(sel);
+    const btn = document.createElement('button');
+    btn.className = 'check-btn'; btn.textContent = 'Prüfen';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+    btn.onclick = () => {
+      if(sel.value === ''){ fb.textContent='Bitte zuerst eine Antwort wählen.'; fb.className='feedback bad'; return; }
+      const ok = parseInt(sel.value) === q.correctGap;
+      fb.textContent = ok ? 'Richtig!' : ('Leider falsch. Richtig ist: ' + q.gap[q.correctGap]);
+      fb.className = 'feedback ' + (ok?'ok':'bad');
+      markAnswered(idx, ok);
+    };
+    card.appendChild(btn); card.appendChild(fb);
+    card.dataset.reveal = q.gap[q.correctGap];
+  }
+  else if(q.type === 'type'){
+    const qt = document.createElement('div');
+    qt.className = 'qtext'; qt.textContent = q.q;
+    card.appendChild(qt);
+    const input = document.createElement('input');
+    input.type = 'text'; input.placeholder = 'Antwort eintippen …';
+    card.appendChild(input);
+    const btn = document.createElement('button');
+    btn.className = 'check-btn'; btn.textContent = 'Prüfen';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+    btn.onclick = () => {
+      const val = input.value.trim().toLowerCase();
+      const ok = q.answers.some(a=>a.toLowerCase()===val);
+      fb.textContent = ok ? 'Richtig!' : ('Leider falsch. Richtig ist: ' + q.answers[0]);
+      fb.className = 'feedback ' + (ok?'ok':'bad');
+      markAnswered(idx, ok);
+    };
+    card.appendChild(btn); card.appendChild(fb);
+    card.dataset.reveal = q.answers[0];
+  }
+  else if(q.type === 'tf'){
+    const qt = document.createElement('div');
+    qt.className = 'qtext'; qt.textContent = q.q;
+    card.appendChild(qt);
+    const row = document.createElement('div'); row.className = 'tf-row';
+    ['Richtig','Falsch'].forEach((label,i)=>{
+      const b = document.createElement('button');
+      b.className = 'opt-btn'; b.textContent = label;
+      b.onclick = () => {
+        const chosenTrue = (i===0);
+        const ok = chosenTrue === q.correct;
+        Array.from(row.children).forEach((c,ci)=>{
+          c.classList.remove('correct','incorrect');
+          const ciTrue = (ci===0);
+          if(ciTrue === q.correct) c.classList.add('correct');
+          else if(ci===i) c.classList.add('incorrect');
+        });
+        markAnswered(idx, ok);
+      };
+      row.appendChild(b);
+    });
+    card.appendChild(row);
+    card.dataset.reveal = q.correct ? 'Richtig' : 'Falsch';
+  }
+  else { // mc or letter
+    const qt = document.createElement('div');
+    qt.className = 'qtext'; qt.textContent = q.q;
+    card.appendChild(qt);
+    const optOrder = shuffleArray(q.options.map((_,i)=>i));
+    const wrap = document.createElement('div');
+    wrap.className = q.type === 'letter' ? 'letters' : 'options';
+    const letters = ['A','B','C','D'];
+    optOrder.forEach((oi,pos)=>{
+      const b = document.createElement('button');
+      if(q.type === 'letter'){
+        b.className = 'letter-btn';
+        b.textContent = letters[pos];
+        b.title = q.options[oi];
+      } else {
+        b.className = 'opt-btn';
+        b.textContent = q.options[oi];
+      }
+      b.onclick = () => {
+        const ok = oi === q.correct;
+        Array.from(wrap.children).forEach((c,ci)=>{
+          c.classList.remove('correct','incorrect');
+          if(optOrder[ci] === q.correct) c.classList.add('correct');
+          else if(optOrder[ci]===oi) c.classList.add('incorrect');
+        });
+        markAnswered(idx, ok);
+      };
+      wrap.appendChild(b);
+    });
+    card.appendChild(wrap);
+    if(q.type === 'letter'){
+      const legend = document.createElement('div');
+      legend.style.fontSize = '0.8em'; legend.style.marginTop='8px'; legend.style.opacity='0.8';
+      legend.innerHTML = optOrder.map((oi,pos)=>letters[pos]+' = '+q.options[oi]).join(' &nbsp;·&nbsp; ');
+      card.appendChild(legend);
+    }
+    card.dataset.reveal = q.options[q.correct];
+  }
+  container.appendChild(card);
+}
+
+function renderAll(){
+  answered = {};
+  updateScore();
+  const container = document.getElementById('quizArea');
+  container.innerHTML = '';
+  order.forEach(idx => renderQuestion(idx, container));
+}
+
+document.getElementById('btnShuffle').onclick = () => {
+  order = shuffleArray(QUESTIONS.map((_,i)=>i));
+  renderAll();
+};
+document.getElementById('btnDark').onclick = () => {
+  document.body.classList.toggle('dark');
+};
+document.getElementById('btnReveal').onclick = () => {
+  document.querySelectorAll('.card').forEach(card=>{
+    const reveal = card.dataset.reveal;
+    if(!reveal) return;
+    const info = document.createElement('div');
+    info.style.marginTop = '8px'; info.style.fontSize='0.85em';
+    info.style.background = 'var(--yellow)'; info.style.color = '#3a2f00';
+    info.style.padding = '4px 8px'; info.style.borderRadius='6px'; info.style.display='inline-block';
+    info.textContent = 'Lösung: ' + reveal;
+    card.appendChild(info);
+  });
+};
+
+order = shuffleArray(order);
+renderAll();
+</script>
+</body>
+</html>
