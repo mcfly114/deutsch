@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiederholung: Bremswege bestimmen</title>
+<style>
+  :root{--blue:#1F5F8B;--bg:#f4f7f9;--card:#fff;--text:#1b2430;--muted:#6b7785;--green:#2e8b57;--red:#c0392b;--yellow:#fff3b0;--border:#d7e0e6;}
+  [data-theme="dark"]{--bg:#121a21;--card:#1b2630;--text:#e8eef2;--muted:#9fb0bc;--border:#2b3a46;--yellow:#5a4b12;}
+  *{box-sizing:border-box;}
+  body{font-family:Verdana,Geneva,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;transition:background .2s,color .2s;}
+  .wrap{max-width:680px;margin:0 auto;}
+  h1{font-size:1.25rem;color:var(--blue);margin-bottom:4px;}
+  .sub{color:var(--muted);font-size:.85rem;margin-bottom:16px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+  button{font-family:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 12px;font-size:.85rem;}
+  .progress-wrap{background:var(--border);border-radius:8px;height:10px;margin:12px 0 20px;overflow:hidden;}
+  .progress-bar{background:var(--blue);height:100%;width:0%;transition:width .3s;}
+  .score{font-weight:bold;color:var(--blue);}
+  .block-title{color:var(--blue);font-weight:bold;margin:22px 0 8px;font-size:1rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .qnum{color:var(--muted);font-size:.8rem;margin-bottom:4px;}
+  .qtext{font-size:1rem;margin-bottom:10px;font-weight:bold;line-height:1.5;}
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .options.row{flex-direction:row;flex-wrap:wrap;}
+  .opt-btn{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.95rem;}
+  .options.row .opt-btn{min-width:56px;text-align:center;font-weight:bold;}
+  .opt-btn.correct{background:#d4f4dd;border-color:var(--green);color:#1d5c37;}
+  .opt-btn.wrong{background:#fbdede;border-color:var(--red);color:#7a1f16;}
+  [data-theme="dark"] .opt-btn.correct{background:#204a30;color:#c9f2d6;}
+  [data-theme="dark"] .opt-btn.wrong{background:#552322;color:#f5c6c3;}
+  .opt-btn.reveal,.reveal{background:var(--yellow)!important;border-color:#d8b400!important;}
+  .legend{font-size:.85rem;background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:8px 10px;margin-bottom:10px;}
+  .fill-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  input[type=text],select{font-family:inherit;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);}
+  input[type=text]{flex:1;min-width:140px;}
+  select.ok{border-color:var(--green);background:#d4f4dd;color:#1d5c37;}
+  select.bad{border-color:var(--red);background:#fbdede;color:#7a1f16;}
+  .feedback{margin-top:8px;font-size:.9rem;font-weight:bold;min-height:1.2em;}
+  .feedback.ok{color:var(--green);} .feedback.bad{color:var(--red);}
+  details.cheat{margin:18px 0;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:10px 14px;}
+  details.cheat summary{cursor:pointer;font-weight:bold;color:var(--blue);}
+  details.cheat ul{margin:8px 0 0 18px;padding:0;font-size:.9rem;line-height:1.5;}
+  footer{text-align:center;color:var(--muted);font-size:.75rem;margin:24px 0 8px;}
+</style>
+</head>
+<body data-theme="light">
+<div class="wrap">
+  <div class="topbar">
+    <div><h1>Wiederholung: Bremswege bestimmen</h1><div class="sub">Wiederholung der Stunde über das Berechnen und Abschätzen von Bremswegen</div></div>
+    <button id="themeBtn" onclick="toggleTheme()">🌙 Dunkel</button>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="topbar" style="margin-bottom:10px;">
+    <div class="score">Punkte: <span id="scoreVal">0</span> / <span id="total"></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button onclick="reshuffle()">🔀 Neu mischen</button>
+      <button onclick="showAll()">👁 Alle Lösungen zeigen</button>
+    </div>
+  </div>
+  <details class="cheat"><summary>Spickzettel (Kurzübersicht)</summary><ul><li><b>Bremsweg genau:</b> s<sub>B</sub> = ½ · v<sub>A</sub>² : a<sub>B</sub>, Geschwindigkeit in <b>m/s</b> (<b>km/h : 3,6 = m/s</b>).</li><li><b>Faustformel:</b> Bremsweg in m = <b>(Tachoanzeige : 10)²</b> – nur eine Abschätzung.</li><li><b>Doppelte</b> Geschwindigkeit → <b>vierfacher</b> Bremsweg, <b>dreifache</b> → <b>neunfacher</b> Bremsweg.</li><li><b>Reaktionsweg:</b> s<sub>R</sub> = v<sub>A</sub> · t<sub>R</sub>. <b>Ablenkung</b> verlängert die Reaktionszeit.</li></ul></details>
+  <div id="quiz"></div>
+  <footer>NT10 &middot; Wiederholung &middot; 20 Aufgaben</footer>
+</div>
+<script>
+const QUESTIONS = [{"type": "mc", "q": "Wie rechnet man km/h in m/s um?", "options": ["km/h : 3,6", "km/h · 3,6", "km/h : 10", "km/h · 60"], "correct": 0}, {"type": "mc", "q": "Die Geschwindigkeit verdoppelt sich. Wie lang wird der Bremsweg?", "options": ["viermal so lang", "doppelt so lang", "gleich lang", "halb so lang"], "correct": 0}, {"type": "mc", "q": "Wie berechnet man den Reaktionsweg?", "options": ["s = v · t", "s = v : t", "s = ½ · v² : a", "s = a · t²"], "correct": 0}, {"type": "mc", "q": "Woran erkennt man im v-t-Diagramm die größte Bremsverzögerung?", "options": ["an der am steilsten abfallenden Geraden", "an der flachsten Geraden", "an einer waagrechten Linie", "am höchsten Startwert"], "correct": 0}, {"type": "mc", "q": "Womit wurde im Versuch der Bremsweg des Rollers gemessen?", "options": ["mit einem Messband", "mit einem Thermometer", "mit einer Waage", "mit einem Kompass"], "correct": 0}, {"type": "tf", "q": "Geschwindigkeit und Bremsweg sind proportional.", "correct": 1}, {"type": "tf", "q": "Die Faustformel liefert nur eine Abschätzung des Bremswegs.", "correct": 0}, {"type": "tf", "q": "Wer Musik hört oder sich unterhält, reagiert schneller.", "correct": 1}, {"type": "tf", "q": "Anhalteweg = Reaktionsweg + Bremsweg.", "correct": 0}, {"type": "fill", "q": "Faustformel: Wie viele Meter Bremsweg bei 40 km/h (nur die Zahl)?", "answers": ["16"]}, {"type": "fill", "q": "Wie viele m/s sind 36 km/h (nur die Zahl)?", "answers": ["10"]}, {"type": "fill", "q": "Von 6 m/s bis zum Stillstand in 3 s: Wie groß ist die Bremsverzögerung in m/s² (nur die Zahl)?", "answers": ["2"]}, {"type": "fill", "q": "Ein Auto fährt 20 m/s, die Reaktionszeit ist 1 s. Wie viele Meter ist der Reaktionsweg?", "answers": ["20"]}, {"type": "letters", "legend": ["Faustformel", "Reaktionsweg", "Messband", "Reaktionszeit"], "q": "Damit schätzt man den Bremsweg einfach ab.", "correct": 0}, {"type": "letters", "legend": ["Faustformel", "Reaktionsweg", "Messband", "Reaktionszeit"], "q": "Sie wird durch Ablenkung länger.", "correct": 3}, {"type": "letters", "legend": ["Faustformel", "Reaktionsweg", "Messband", "Reaktionszeit"], "q": "Damit misst man im Versuch den Bremsweg.", "correct": 2}, {"type": "letters", "legend": ["Faustformel", "Reaktionsweg", "Messband", "Reaktionszeit"], "q": "Er wird mit s = v · t berechnet.", "correct": 1}, {"type": "select", "before": "Bei dreifacher Geschwindigkeit ist der Bremsweg", "after": "so lang.", "options": ["neunmal", "dreimal", "sechsmal", "zweimal"], "correct": 0}, {"type": "select", "before": "Herr Huber fährt bei Regen zu schnell und hält zu wenig", "after": ".", "options": ["Abstand", "Musik", "Gas", "Tempo"], "correct": 0}, {"type": "select", "before": "Zum genauen Berechnen des Bremswegs gibt man die Geschwindigkeit in", "after": "an.", "options": ["m/s", "km/h", "m/s²", "km"], "correct": 0}];
+const LABEL = {"mc": "Multiple Choice", "tf": "Richtig oder falsch?", "fill": "Eintippen", "letters": "Buchstaben zuordnen", "select": "Auswahl-Lücke"};
+let score=0, answered=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function norm(s){return s.toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!]$/,'');}
+function toggleTheme(){const b=document.body;const n=b.getAttribute('data-theme')==='dark'?'light':'dark';b.setAttribute('data-theme',n);document.getElementById('themeBtn').textContent=n==='dark'?'☀️ Hell':'🌙 Dunkel';try{localStorage.setItem('nt10_theme',n);}catch(e){}}
+(function(){try{if(localStorage.getItem('nt10_theme')==='dark')toggleTheme();}catch(e){}})();
+function update(){document.getElementById('scoreVal').textContent=score;const d=answered.filter(Boolean).length;document.getElementById('progressBar').style.width=(100*d/QUESTIONS.length)+'%';}
+function mark(qi,ok,fb){if(answered[qi])return false;answered[qi]=true;if(ok)score++;fb.textContent=ok?'✔ Richtig!':'✘ Leider falsch – die richtige Lösung ist gelb markiert.';fb.className='feedback '+(ok?'ok':'bad');update();return true;}
+function buildButtons(card,q,qi,labels,row){
+  const opts=document.createElement('div');opts.className='options'+(row?' row':'');
+  let order=labels.map((_,i)=>i); if(!row) order=shuffle(order);
+  order.forEach(oi=>{const b=document.createElement('button');b.className='opt-btn';b.textContent=labels[oi];b.dataset.oi=oi;
+    b.onclick=()=>{if(answered[qi])return;const ok=oi===q.correct;b.classList.add(ok?'correct':'wrong');
+      if(!ok)opts.querySelector('[data-oi="'+q.correct+'"]').classList.add('reveal');mark(qi,ok,card.querySelector('.feedback'));};
+    opts.appendChild(b);});
+  card.appendChild(opts);}
+function render(){
+  score=0;answered=new Array(QUESTIONS.length).fill(false);
+  const root=document.getElementById('quiz');root.innerHTML='';
+  const types=shuffle([...new Set(QUESTIONS.map(q=>q.type))]);
+  let n=0;
+  types.forEach(t=>{
+    const h=document.createElement('div');h.className='block-title';h.textContent=LABEL[t];root.appendChild(h);
+    shuffle(QUESTIONS.map((q,i)=>i).filter(i=>QUESTIONS[i].type===t)).forEach(qi=>{
+      const q=QUESTIONS[qi];n++;
+      const card=document.createElement('div');card.className='card';card.id='card-'+qi;
+      card.innerHTML='<div class="qnum">Aufgabe '+n+' · '+LABEL[t]+'</div>';
+      const qt=document.createElement('div');qt.className='qtext';card.appendChild(qt);
+      if(t==='mc'){qt.textContent=q.q;buildButtons(card,q,qi,q.options,false);}
+      else if(t==='tf'){qt.textContent=q.q;buildButtons(card,q,qi,['Richtig','Falsch'],true);}
+      else if(t==='letters'){qt.textContent=q.q;const lg=document.createElement('div');lg.className='legend';
+        lg.innerHTML=q.legend.map((x,i)=>'<b>'+'ABCD'[i]+'</b> = '+x).join(' &nbsp;·&nbsp; ');card.appendChild(lg);
+        buildButtons(card,q,qi,q.legend.map((_,i)=>'ABCD'[i]),true);}
+      else if(t==='fill'){qt.textContent=q.q;const r=document.createElement('div');r.className='fill-row';
+        const inp=document.createElement('input');inp.type='text';inp.placeholder='Antwort eintippen …';
+        const btn=document.createElement('button');btn.textContent='Prüfen';
+        const go=()=>{if(answered[qi]||!inp.value.trim())return;const ok=q.answers.map(norm).includes(norm(inp.value));
+          inp.style.borderColor=ok?'var(--green)':'var(--red)';if(!ok){const s=document.createElement('div');s.className='reveal';s.style.cssText='padding:6px 10px;border-radius:8px;margin-top:6px;border:1px solid';s.textContent='Lösung: '+q.answers[0].replace(/^./,c=>c.toUpperCase());card.insertBefore(s,card.querySelector('.feedback'));}
+          mark(qi,ok,card.querySelector('.feedback'));};
+        btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};r.append(inp,btn);card.appendChild(r);}
+      else if(t==='select'){const sel=document.createElement('select');sel.innerHTML='<option value="">– wählen –</option>'+shuffle(q.options.map((o,i)=>i)).map(i=>'<option value="'+i+'">'+q.options[i]+'</option>').join('');
+        qt.append(q.before+' ',sel,' '+q.after);
+        sel.onchange=()=>{if(answered[qi]||sel.value==='')return;const ok=+sel.value===q.correct;sel.className=ok?'ok':'bad';
+          if(!ok){const s=document.createElement('div');s.className='reveal';s.style.cssText='padding:6px 10px;border-radius:8px;border:1px solid';s.textContent='Lösung: '+q.options[q.correct];card.insertBefore(s,card.querySelector('.feedback'));}
+          sel.disabled=true;mark(qi,ok,card.querySelector('.feedback'));};}
+      const fb=document.createElement('div');fb.className='feedback';card.appendChild(fb);
+      root.appendChild(card);});
+  });
+  document.getElementById('total').textContent=QUESTIONS.length;update();}
+function reshuffle(){render();window.scrollTo(0,0);}
+function showAll(){QUESTIONS.forEach((q,qi)=>{const card=document.getElementById('card-'+qi);if(!card)return;
+  if(q.type==='fill'){if(!card.querySelector('.reveal')){const s=document.createElement('div');s.className='reveal';s.style.cssText='padding:6px 10px;border-radius:8px;margin-top:6px;border:1px solid';s.textContent='Lösung: '+q.answers[0].replace(/^./,c=>c.toUpperCase());card.insertBefore(s,card.querySelector('.feedback'));}}
+  else if(q.type==='select'){const sel=card.querySelector('select');sel.value=q.correct;sel.classList.add('reveal');}
+  else{const b=card.querySelector('[data-oi="'+q.correct+'"]');if(b)b.classList.add('reveal');}
+  answered[qi]=true;});update();}
+render();
+</script>
+</body>
+</html>
