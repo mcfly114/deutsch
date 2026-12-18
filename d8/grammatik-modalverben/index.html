@@ -91,7 +91,7 @@ select.gap.ok{border-color:var(--ok);background:var(--ok-soft)} select.gap.bad{b
   <header class="top">
     <span class="eyebrow">D8 · Übungen zur Stunde</span>
     <h1><span class="code">M</span> Modalverben</h1>
-    <p class="lead">6 Übungen mit 30 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
+    <p class="lead">6 Übungen mit 29 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
   </header>
 
   <div class="status" role="status" aria-live="polite">
@@ -147,12 +147,11 @@ const SECTIONS = [
  { id:'nicht', type:'code', title:'darf nicht oder muss nicht?', task:'Ist es verboten oder nur nicht nötig?',
    codes:[{k:'V',l:'verboten'},{k:'N',l:'nicht nötig'}],
    items:[
-    ['Niemand darf Alkohol mitbringen.','V'],
     ['Eltern müssen nicht mitspielen.','N'],
-    ['Am Samstag muss man nicht früh kommen.','N'],
+    ['Niemand darf Alkohol mitbringen.','V'],
     ['Man darf im Werkraum nicht allein arbeiten.','V'],
+    ['Am Samstag muss man nicht früh kommen.','N'],
     ['Man darf auf dem Gelände nicht rauchen.','V'],
-    ['Du musst kein Werkzeug mitbringen.','N'],
    ].map(([s,a]) => ({s,a}))
  },
  { id:'satz', type:'mc', title:'Satzbau', task:'Welcher Satz ist richtig gebaut?',
