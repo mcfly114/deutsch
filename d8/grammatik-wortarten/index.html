@@ -91,7 +91,7 @@ select.gap.ok{border-color:var(--ok);background:var(--ok-soft)} select.gap.bad{b
   <header class="top">
     <span class="eyebrow">D8 · Übungen zur Stunde</span>
     <h1><span class="code">W</span> Wortarten im Überblick</h1>
-    <p class="lead">6 Übungen mit 32 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
+    <p class="lead">6 Übungen mit 31 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
   </header>
 
   <div class="status" role="status" aria-live="polite">
@@ -138,11 +138,11 @@ const SECTIONS = [
    codes:[{k:'P',l:'Präposition'},{k:'K',l:'Konjunktion'},{k:'A',l:'Adverb'}],
    items:[
     ['auf dem Hof','P'],
-    ['Lea und Sara','K'],
     ['Sie saßen dort.','A'],
-    ['Sie sprachen lange.','A'],
+    ['Lea und Sara','K'],
     ['…, aber die Kiste blieb zu.','K'],
     ['nach dem Unterricht','P'],
+    ['Sie sprachen lange.','A'],
    ].map(([s,a]) => ({s,a}))
  },
  { id:'steig', type:'mc', title:'Adjektive steigern', task:'Welche Steigerung ist richtig?',
@@ -170,7 +170,6 @@ const SECTIONS = [
     ['bald','U'],
     ['große','V'],
     ['weil','U'],
-    ['sie','V'],
    ].map(([s,a]) => ({s,a}))
  },
  { id:'merke', type:'cloze', title:'Lückentext: Wortarten', task:'Wähle in jeder Lücke das passende Wort aus. Zwei Wörter bleiben übrig.',
