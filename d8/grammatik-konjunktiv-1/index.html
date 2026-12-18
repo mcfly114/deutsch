@@ -91,7 +91,7 @@ select.gap.ok{border-color:var(--ok);background:var(--ok-soft)} select.gap.bad{b
   <header class="top">
     <span class="eyebrow">D8 · Übungen zur Stunde</span>
     <h1><span class="code">K</span> Konjunktiv I</h1>
-    <p class="lead">6 Übungen mit 28 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
+    <p class="lead">6 Übungen mit 27 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
   </header>
 
   <div class="status" role="status" aria-live="polite">
@@ -126,12 +126,11 @@ const SECTIONS = [
  { id:'ik', type:'code', title:'Indikativ oder Konjunktiv I?', task:'Bestimme die Verbform.',
    codes:[{k:'I',l:'Indikativ'},{k:'K',l:'Konjunktiv I'}],
    items:[
+    ['es gibt','I'],
     ['er habe','K'],
     ['er hat','I'],
-    ['es gibt','I'],
-    ['es gebe','K'],
-    ['sie sei','K'],
     ['sie muss','I'],
+    ['sie sei','K'],
    ].map(([s,a]) => ({s,a}))
  },
  { id:'form', type:'mc', title:'Konjunktiv I bilden', task:'Welche Form ist der Konjunktiv I?',
