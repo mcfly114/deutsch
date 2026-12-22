@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eine Inhaltsangabe überarbeiten</title>
+<title>Stellungnahme überarbeiten</title>
 
 <style>
 /* Layout: eine ruhige Lernspalte; jede Übung als Arbeitsblatt-Karte mit blauem Kürzel wie auf dem AB. Lösungen erscheinen gelb markiert wie in der PowerPoint. */
@@ -90,7 +90,7 @@ select.gap.ok{border-color:var(--ok);background:var(--ok-soft)} select.gap.bad{b
 <div class="wrap">
   <header class="top">
     <span class="eyebrow">D8 · Übungen zur Stunde</span>
-    <h1><span class="code">Ü</span> Eine Inhaltsangabe überarbeiten</h1>
+    <h1><span class="code">U</span> Stellungnahme überarbeiten</h1>
     <p class="lead">6 Übungen mit 30 Aufgaben. Klicke eine Antwort an oder wähle ein Wort aus – du siehst sofort, ob sie stimmt. Die richtige Lösung wird <span class="mark">gelb</span> markiert.</p>
   </header>
 
@@ -102,12 +102,12 @@ select.gap.ok{border-color:var(--ok);background:var(--ok-soft)} select.gap.bad{b
   <nav class="jump" id="jump" aria-label="Zu den Übungen"></nav>
 
   <details class="merke">
-    <summary><small>MERKE</small>Checkliste</summary>
+    <summary><small>MERKE</small>Spickzettel: Überarbeiten</summary>
     <dl class="rules">
-      <dt>Einleitung</dt><dd><b>Textsorte, Titel, Autor, Thema</b></dd>
-      <dt>Zeitform</dt><dd>überall <b>Präsens</b></dd>
-      <dt>Sprache</dt><dd><b>sachlich</b>, keine Meinung, keine wörtliche Rede</dd>
-      <dt>Satzanfänge</dt><dd><b>abwechslungsreich</b></dd>
+      <dt>Einleitung</dt><dd>Anlass und <b>klare These</b></dd>
+      <dt>Argumente</dt><dd>mit Beispiel, <b>stärkstes zuletzt</b></dd>
+      <dt>Verknüpfung</dt><dd><b>außerdem, deshalb</b> statt „und“</dd>
+      <dt>Sprache</dt><dd><b>sachlich</b>, keine Umgangssprache</dd>
     </dl>
   </details>
 
@@ -125,140 +125,156 @@ const SECTIONS = [
  {
   "id": "u1",
   type:'code',
-  "title": "Welcher Fehler?",
-  "task": "Was ist in diesem Satz einer Inhaltsangabe falsch?",
+  "title": "Was ist falsch?",
+  "task": "Welcher Fehler steckt im Satz?",
   "codes": [
    {
-    "k": "Z",
-    "l": "falsche Zeitform"
+    "k": "U",
+    "l": "Umgangssprache"
    },
    {
-    "k": "W",
-    "l": "wörtliche Rede"
+    "k": "V",
+    "l": "nur „und“"
    },
    {
-    "k": "M",
-    "l": "eigene Meinung"
+    "k": "G",
+    "l": "Gegenargument nicht entkräftet"
    }
   ],
   "items": [
    {
-    "s": "Der Diener warf das Brot hinaus.",
-    "a": "Z"
+    "s": "Das ist halt so.",
+    "a": "U"
    },
    {
-    "s": "Das fand ich total witzig.",
-    "a": "M"
+    "s": "Und es ist billig. Und es ist nah.",
+    "a": "V"
    },
    {
-    "s": "Der Wirt sagt: „Sie sind schlau!“",
-    "a": "W"
+    "s": "Manche sagen, es ist zu teuer. Stimmt nicht.",
+    "a": "G"
    },
    {
-    "s": "Der Gast ruft: „Bis morgen!“",
-    "a": "W"
+    "s": "Prag ist mega.",
+    "a": "U"
    },
    {
-    "s": "Sie trugen den Esel nach Hause.",
-    "a": "Z"
-   },
-   {
-    "s": "Der Vater ist leider sehr dumm.",
-    "a": "M"
+    "s": "Und es gibt Museen. Und Essen.",
+    "a": "V"
    }
   ]
  },
  {
   "id": "u2",
-  type:'code',
-  "title": "Richtig oder falsch?",
-  "task": "Stimmt die Regel?",
-  "codes": [
-   {
-    "k": "R",
-    "l": "richtig"
-   },
-   {
-    "k": "F",
-    "l": "falsch"
-   }
-  ],
+  type:'mc',
+  "title": "Sachlich schreiben",
+  "task": "Welche Formulierung ist sachlich?",
   "items": [
    {
-    "s": "Der Titel steht in Anführungszeichen.",
-    "a": "R"
+    "q": "voll cool",
+    "opts": [
+     "sehr interessant",
+     "echt krass",
+     "mega gut",
+     "super chillig"
+    ],
+    "a": 0
    },
    {
-    "s": "Eine Inhaltsangabe steht im Präteritum.",
-    "a": "F"
+    "q": "Das ist halt teuer.",
+    "opts": [
+     "Das ist teuer.",
+     "Das ist halt echt teuer.",
+     "Das kostet voll viel.",
+     "Teuer, oder?"
+    ],
+    "a": 0
    },
    {
-    "s": "Wörtliche Rede macht die Inhaltsangabe besser.",
-    "a": "F"
+    "q": "… und so.",
+    "opts": [
+     "… zum Beispiel die Burg.",
+     "… und so weiter und so.",
+     "… oder so ähnlich.",
+     "… irgendwie."
+    ],
+    "a": 0
    },
    {
-    "s": "Man nennt nur das Wichtigste.",
-    "a": "R"
+    "q": "Also Prag.",
+    "opts": [
+     "Deshalb stimme ich für Prag.",
+     "Also halt Prag.",
+     "Prag, fertig.",
+     "Na ja, Prag."
+    ],
+    "a": 0
    },
    {
-    "s": "Am Ende steht immer deine Meinung.",
-    "a": "F"
+    "q": "Stimmt nicht.",
+    "opts": [
+     "Zwar ist die Fahrt lang, aber …",
+     "Stimmt halt nicht.",
+     "Quatsch!",
+     "Ist mir egal."
+    ],
+    "a": 0
    }
   ]
  },
  {
   "id": "u3",
   type:'mc',
-  "title": "Verbessern",
-  "task": "Welcher Satz ist die beste Verbesserung?",
+  "title": "Besser verknüpfen",
+  "task": "Welche Verbesserung passt?",
   "items": [
    {
-    "q": "Dann kam er nach Hause.",
+    "q": "Und es gibt viele Museen.",
     "opts": [
-     "Danach kommt er nach Hause.",
-     "Dann ist er nach Hause gekommen.",
-     "Dann kam er heim.",
-     "Endlich war er da!"
+     "Außerdem gibt es viele Museen.",
+     "Und dann gibt es Museen.",
+     "Und auch Museen.",
+     "Museen und so."
     ],
     "a": 0
    },
    {
-    "q": "Sie sagt: „Ich habe Angst.“",
+    "q": "Man lernt Geschichte. Die Burg ist alt.",
     "opts": [
-     "Sie gibt zu, dass sie Angst hat.",
-     "Sie sagte: „Ich habe Angst.“",
-     "Sie sagt, dass ich Angst habe.",
-     "Die Arme hat Angst."
+     "Man lernt Geschichte, zum Beispiel an der alten Burg.",
+     "Man lernt Geschichte und die Burg.",
+     "Die Burg ist alt und Geschichte.",
+     "Und die Burg ist alt."
     ],
     "a": 0
    },
    {
-    "q": "Im Text geht es um was.",
+    "q": "Die Fahrt ist lang. Wir können spielen.",
     "opts": [
-     "In der Fabel „Der Rabe und der Fuchs“ von Äsop geht es um Eitelkeit.",
-     "Der Text ist von jemandem.",
-     "Es geht um einen Raben oder so.",
-     "Ich habe einen Text gelesen."
+     "Zwar ist die Fahrt lang, aber wir können spielen.",
+     "Die Fahrt ist lang und spielen.",
+     "Weil die Fahrt lang ist, spielen.",
+     "Und spielen."
     ],
     "a": 0
    },
    {
-    "q": "Der blöde Wirt ärgert sich.",
+    "q": "Viele waren nie im Ausland. Prag ist gut.",
     "opts": [
-     "Der Wirt ärgert sich.",
-     "Der blöde Wirt ärgerte sich.",
-     "Der Wirt ist blöd.",
-     "Zum Glück ärgert er sich."
+     "Viele waren nie im Ausland, deshalb ist Prag gut.",
+     "Viele waren nie im Ausland und Prag.",
+     "Prag, weil Ausland.",
+     "Und Prag."
     ],
     "a": 0
    },
    {
-    "q": "Er nahm sein rotes, altes Rad und fuhr los.",
+    "q": "Das Essen ist gut.",
     "opts": [
-     "Er fährt mit dem Rad los.",
-     "Er nimmt sein rotes, altes Rad.",
-     "Er fuhr mit dem Rad los.",
-     "Sein Rad war rot und alt."
+     "Darüber hinaus ist das Essen lecker.",
+     "Und das Essen ist mega.",
+     "Essen halt.",
+     "Und so Essen."
     ],
     "a": 0
    }
@@ -266,105 +282,95 @@ const SECTIONS = [
  },
  {
   "id": "u4",
-  type:'mc',
-  "title": "Andere Satzanfänge",
-  "task": "Welches Wort ersetzt „Dann“ am besten?",
+  type:'code',
+  "title": "Gut oder überarbeiten?",
+  "task": "Muss der Satz überarbeitet werden?",
+  "codes": [
+   {
+    "k": "G",
+    "l": "gut so"
+   },
+   {
+    "k": "Ü",
+    "l": "überarbeiten"
+   }
+  ],
   "items": [
    {
-    "q": "Der Bus ist weg. „Dann“ läuft Tom zu Fuß. (Folge)",
-    "opts": [
-     "Deshalb",
-     "Obwohl",
-     "Weil",
-     "Zuerst"
-    ],
-    "a": 0
+    "s": "Prag ist voll cool.",
+    "a": "Ü"
    },
    {
-    "q": "„Dann“ findet er endlich das Haus. (Ende)",
-    "opts": [
-     "Schließlich",
-     "Zu Beginn",
-     "Damit",
-     "Zuerst"
-    ],
-    "a": 0
+    "s": "Deshalb bitte ich euch, für Prag zu stimmen.",
+    "a": "G"
    },
    {
-    "q": "„Dann“ klingelt er an der Tür. (Mitte)",
-    "opts": [
-     "Danach",
-     "Zuerst",
-     "Am Anfang",
-     "Weil"
-    ],
-    "a": 0
+    "s": "Zwar kostet die Fahrt Geld, aber es lohnt sich.",
+    "a": "G"
    },
    {
-    "q": "„Dann“ steht er auf. (Anfang)",
-    "opts": [
-     "Zuerst",
-     "Schließlich",
-     "Am Ende",
-     "Zuletzt"
-    ],
-    "a": 0
+    "s": "Also Prag.",
+    "a": "Ü"
+   },
+   {
+    "s": "Ich bin für eine Fahrt nach Prag.",
+    "a": "G"
    }
   ]
  },
  {
   "id": "u5",
   type:'mc',
-  "title": "Präsens!",
-  "task": "Wie heißt das Verb im Präsens?",
+  "title": "Die Checkliste",
+  "task": "Was prüfst du?",
   "items": [
    {
-    "q": "er lachte",
+    "q": "Einleitung",
     "opts": [
-     "er lacht",
-     "er lächelte",
-     "er hat gelacht",
-     "er lache"
+     "Sind Anlass und These klar?",
+     "Ist die Schrift schön?",
+     "Gibt es ein Bild?",
+     "Ist der Text lang?"
     ],
     "a": 0
    },
    {
-    "q": "sie rief",
+    "q": "Argumente",
     "opts": [
-     "sie ruft",
-     "sie ruftet",
-     "sie hat gerufen",
-     "sie rufte"
+     "Hat jedes ein Beispiel?",
+     "Reimen sie sich?",
+     "Sind sie lustig?",
+     "Sind es viele Fragen?"
     ],
     "a": 0
    },
    {
-    "q": "er trug",
+    "q": "Verknüpfung",
     "opts": [
-     "er trägt",
-     "er tragt",
-     "er hat getragen",
-     "er tragte"
+     "Steht nicht immer „und“?",
+     "Gibt es viele Ausrufezeichen?",
+     "Ist alles kleingeschrieben?",
+     "Gibt es Smileys?"
     ],
     "a": 0
    },
    {
-    "q": "sie sah",
+    "q": "Gegenargument",
     "opts": [
-     "sie sieht",
-     "sie seht",
-     "sie hat gesehen",
-     "sie sahte"
+     "Ist es entkräftet?",
+     "Ist es weggelassen?",
+     "Steht es am Anfang?",
+     "Ist es fett?"
     ],
     "a": 0
    },
    {
-    "q": "er ließ",
+    "q": "Schluss",
     "opts": [
-     "er lässt",
-     "er lasst",
-     "er hat gelassen",
-     "er ließt"
+     "Gibt es eine Forderung?",
+     "Gibt es ein neues Argument?",
+     "Ist er leer?",
+     "Steht dort die Anrede?"
     ],
     "a": 0
    }
@@ -373,49 +379,49 @@ const SECTIONS = [
  {
   "id": "u6",
   type:'cloze',
-  "title": "Lückentext: Checkliste",
+  "title": "Lückentext: Überarbeiten",
   "task": "Wähle in jeder Lücke das passende Wort aus. Zwei Wörter bleiben übrig.",
   "words": [
-   "vier",
-   "Präsens",
-   "Meinung",
-   "Reihenfolge",
-   "Satzanfänge",
-   "Präteritum",
-   "Bilder"
+   "Umgangssprache",
+   "und",
+   "Beispiel",
+   "Schluss",
+   "entkräften",
+   "Reim",
+   "Bild"
   ],
   "text": [
-   "In der Einleitung stehen ",
+   "Ich ersetze ",
    {
     "a": [
-     "vier"
+     "Umgangssprache"
     ]
    },
-   " Angaben. Alle Verben stehen im ",
+   " durch sachliche Wörter. Ich verbinde Sätze nicht nur mit „",
    {
     "a": [
-     "Präsens"
+     "und"
     ]
    },
-   ". Meine ",
+   "“. Jedes Argument braucht ein ",
    {
     "a": [
-     "Meinung"
+     "Beispiel"
     ]
    },
-   " streiche ich. Die ",
+   ". Ein Gegenargument muss ich ",
    {
     "a": [
-     "Reihenfolge"
+     "entkräften"
     ]
    },
-   " der Schritte muss stimmen. Die ",
+   ". Der ",
    {
     "a": [
-     "Satzanfänge"
+     "Schluss"
     ]
    },
-   " wechseln sich ab."
+   " enthält eine Forderung."
   ]
  }
 ];
